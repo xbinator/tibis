@@ -18,7 +18,7 @@
     "electron:dev": "pnpm run dev",
     "electron:build-main": "node scripts/clean-dist-electron.mjs && tsc -p electron/tsconfig.json",
     "electron:watch-main": "tsc -p electron/tsconfig.json -w",
-    "electron:run": "wait-on dist-electron/electron/main/index.mjs && node --watch-path=dist-electron --watch-preserve-output ./node_modules/electron/cli.js .",
+    "electron:run": "wait-on dist-electron/electron/main/index.mjs && cross-env NODE_ENV=development node --watch-path=dist-electron --watch-preserve-output ./node_modules/electron/cli.js .",
     "electron:build": "pnpm run build && pnpm run electron:build-main && electron-builder --publish never",
     "shell:pty:smoke": "pnpm electron:build-main && node ./node_modules/electron/cli.js . --shell-pty-smoke",
     "shell:pty:packaged-smoke": "node ./scripts/shell/pty-packaged-smoke.mjs",

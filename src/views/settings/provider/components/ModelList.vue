@@ -4,6 +4,7 @@
       <div><h3 class="section-title">模型列表</h3></div>
       <div class="section-actions">
         <AInput v-model:value="searchText" placeholder="搜索模型" class="search-input" />
+        <BButton :loading="fetchingModels" icon="lucide:download" @click="handleFetchModels"> 获取模型列表 </BButton>
         <BButton @click="handleCreateModel"> 创建 AI 模型 </BButton>
       </div>
     </div>
@@ -36,17 +37,22 @@
   </div>
 
   <ModelModal v-model:open="modalVisible" :model="currentModel" :provider-id="providerId" :models="models" @success="handleModelSuccess" />
+
+  <FetchModelsModal v-model:open="fetchModalVisible" :models="remoteModels" :existing-ids="existingModelIds" @confirm="handleFetchConfirm" />
 </template>
 
 <script setup lang="ts">
-import type { AIProviderModel } from 'types/ai';
+import type { AICreateOptions, AIProvider, AIProviderModel } from 'types/ai';
 import { ref, computed } from 'vue';
 import { Icon } from '@iconify/vue';
 import { message } from 'ant-design-vue';
 import BButton from '@/components/BButton/index.vue';
 import BModelIcon from '@/components/BModel/Icon.vue';
+import { getElectronAPI, hasElectronAPI } from '@/shared/platform/electron-api';
 import { useProviderStore } from '@/stores/ai/provider';
+import { asyncTo } from '@/utils/asyncTo';
 import { Modal } from '@/utils/modal';
+import FetchModelsModal from './FetchModelsModal.vue';
 import ModelModal from './ModelModal.vue';
 
 interface Category {
@@ -57,6 +63,8 @@ interface Category {
 interface Props {
   // 模型平台 ID
   providerId: string;
+  // 当前模型平台配置，用于拉取远端模型清单
+  provider: AIProvider | null;
   // 模型平台模型列表
   models: AIProviderModel[];
   // 模型分类
@@ -64,6 +72,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  provider: null,
   categories: () => [
     { key: 'all', label: '全 部' },
     { key: 'chat', label: '对 话' },
@@ -82,9 +91,15 @@ const searchText = ref('');
 const activeCategory = ref('all');
 const modalVisible = ref(false);
 const currentModel = ref<AIProviderModel | null>(null);
+const fetchModalVisible = ref(false);
+const fetchingModels = ref(false);
+const remoteModels = ref<AIProviderModel[]>([]);
 const providerStore = useProviderStore();
 
 const categoryOptions = computed(() => props.categories.map((category) => ({ label: category.label, value: category.key })));
+
+/** 本地已存在的模型 ID，用于在拉取弹窗中禁用重复勾选 */
+const existingModelIds = computed<string[]>(() => props.models.map((model) => model.id));
 
 const filteredModels = computed(() => {
   let result = props.models;
@@ -113,6 +128,92 @@ function handleEditModel(model: AIProviderModel): void {
 }
 
 function handleModelSuccess(): void {
+  emit('refresh');
+}
+
+/**
+ * 拉取当前服务商的全部远端模型，成功后打开勾选弹窗
+ * @description 需要服务商已配置 API Key 与代理地址，否则直接提示
+ */
+async function handleFetchModels(): Promise<void> {
+  if (!props.provider) {
+    message.error('模型平台信息不存在');
+
+    return;
+  }
+
+  if (!hasElectronAPI()) {
+    message.error('当前环境不支持获取模型列表');
+
+    return;
+  }
+
+  if (!props.provider.apiKey?.trim()) {
+    message.error('请先填写 API Key');
+
+    return;
+  }
+
+  if (!props.provider.baseUrl?.trim()) {
+    message.error('请先填写 API 代理地址');
+
+    return;
+  }
+
+  const createOptions: AICreateOptions = {
+    providerType: props.provider.type,
+    providerId: props.provider.id,
+    providerName: props.provider.name,
+    apiKey: props.provider.apiKey,
+    baseUrl: props.provider.baseUrl
+  };
+
+  fetchingModels.value = true;
+  const [requestError, result] = await asyncTo(getElectronAPI().aiListModels(createOptions));
+  fetchingModels.value = false;
+
+  if (requestError) {
+    message.error(requestError.message || '获取模型列表失败');
+
+    return;
+  }
+
+  // 主进程用错误优先元组返回结果，需要先解包再判断失败
+  const [serviceError, models] = result;
+
+  if (serviceError) {
+    message.error(serviceError.message);
+
+    return;
+  }
+
+  if (!models?.length) {
+    message.warning('服务商没有返回任何模型');
+
+    return;
+  }
+
+  remoteModels.value = models;
+  fetchModalVisible.value = true;
+}
+
+/**
+ * 将弹窗中勾选的模型合并保存到当前服务商
+ * @param models - 需要添加的模型列表
+ */
+async function handleFetchConfirm(models: AIProviderModel[]): Promise<void> {
+  const existingIds = new Set(props.models.map((model) => model.id));
+  const nextModels = [...props.models, ...models.filter((model) => !existingIds.has(model.id))];
+  const savedProvider = await providerStore.saveProviderModels(props.providerId, nextModels);
+
+  if (!savedProvider) {
+    message.error('添加模型失败');
+
+    return;
+  }
+
+  fetchModalVisible.value = false;
+  message.success(`已添加 ${models.length} 个模型`);
   emit('refresh');
 }
 

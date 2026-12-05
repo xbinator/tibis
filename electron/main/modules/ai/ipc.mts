@@ -3,10 +3,11 @@
  * @description AI 服务 IPC 处理器，负责处理渲染进程与主进程之间的 AI 相关通信
  */
 import type { WebContents } from 'electron';
-import type { AICreateOptions, AIRequestOptions, AIStreamToolResultChunk, AIToolExecutionResult, AIUsage } from 'types/ai';
+import type { AICreateOptions, AIProviderModel, AIRequestOptions, AIServiceError, AIStreamToolResultChunk, AIToolExecutionResult, AIUsage } from 'types/ai';
 import { ipcMain } from 'electron';
 import { getWindowFromWebContents } from '../../window.mjs';
 import { AI_ERROR_CODE, createAIServiceError } from './errors/codes.mjs';
+import { fetchProviderModels } from './model-catalog.mjs';
 import { aiService } from './service.mjs';
 import { normalizeAIUsage } from './usage.mjs';
 
@@ -122,6 +123,15 @@ export function registerAIHandlers(): void {
    */
   ipcMain.handle('ai:invoke', async (_event, createOptions: AICreateOptions, request: AIRequestOptions) => {
     return aiService.generateText(createOptions, request);
+  });
+
+  /**
+   * 拉取服务商远端模型清单
+   * @param createOptions - 创建选项（包含服务商配置）
+   * @returns 归一化后的模型列表，失败时返回标准化错误
+   */
+  ipcMain.handle('ai:models', async (_event, createOptions: AICreateOptions): Promise<[AIServiceError] | [undefined, AIProviderModel[]]> => {
+    return fetchProviderModels(createOptions);
   });
 
   /**

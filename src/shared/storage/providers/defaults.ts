@@ -15,6 +15,32 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
     readonly: true,
     models: [
       {
+        id: 'qwen4-max',
+        name: 'Qwen4 Max',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 1000000,
+        supportsTools: true,
+        supportsVision: true,
+        supportsDeepThought: true,
+        supportsWebSearch: true,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: true
+      },
+      {
+        id: 'qwen3.8-flash',
+        name: 'Qwen3.8 Flash',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 1000000,
+        supportsTools: true,
+        supportsVision: true,
+        supportsDeepThought: true,
+        supportsWebSearch: true,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: true
+      },
+      {
         id: 'qwen3.7-max',
         name: 'Qwen3.7 Max',
         type: 'chat',
@@ -41,8 +67,8 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
         supportsVideoRecognition: true
       },
       {
-        id: 'qwen-image',
-        name: 'Qwen Image',
+        id: 'qwen-image-3.0-pro',
+        name: 'Qwen Image 3.0 Pro',
         type: 'image',
         isEnabled: true,
         supportsTools: false,
@@ -77,8 +103,8 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
         supportsVideoRecognition: false
       },
       {
-        id: 'claude-opus-4-8',
-        name: 'Claude Opus 4.8',
+        id: 'claude-opus-5',
+        name: 'Claude Opus 5',
         type: 'chat',
         isEnabled: true,
         contextWindow: 1000000,
@@ -107,10 +133,10 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
         name: 'Claude Haiku 4.5',
         type: 'chat',
         isEnabled: true,
-        contextWindow: 1000000,
+        contextWindow: 200000,
         supportsTools: true,
         supportsVision: true,
-        supportsDeepThought: false,
+        supportsDeepThought: true,
         supportsWebSearch: true,
         supportsImageGeneration: false,
         supportsVideoRecognition: false
@@ -127,15 +153,67 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
     readonly: true,
     models: [
       {
+        id: 'ernie-5.5-flash-preview',
+        name: 'ERNIE 5.5 Flash Preview',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 1000000,
+        supportsTools: false,
+        supportsVision: false,
+        supportsDeepThought: true,
+        supportsWebSearch: false,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: false
+      },
+      {
+        id: 'ernie-x1.1',
+        name: 'ERNIE X1.1',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 64000,
+        supportsTools: true,
+        supportsVision: false,
+        supportsDeepThought: true,
+        supportsWebSearch: false,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: false
+      },
+      {
         id: 'ernie-5.1',
         name: 'ERNIE 5.1',
         type: 'chat',
         isEnabled: true,
         contextWindow: 128000,
         supportsTools: true,
+        supportsVision: false,
+        supportsDeepThought: false,
+        supportsWebSearch: false,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: false
+      },
+      {
+        id: 'ernie-4.5-turbo-128k',
+        name: 'ERNIE 4.5 Turbo 128K',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 128000,
+        supportsTools: true,
+        supportsVision: false,
+        supportsDeepThought: false,
+        supportsWebSearch: false,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: false
+      },
+      {
+        id: 'ernie-4.5-turbo-vl',
+        name: 'ERNIE 4.5 Turbo VL',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 32000,
+        supportsTools: true,
         supportsVision: true,
-        supportsDeepThought: true,
-        supportsWebSearch: true,
+        supportsDeepThought: false,
+        supportsWebSearch: false,
         supportsImageGeneration: false,
         supportsVideoRecognition: true
       }
@@ -155,26 +233,26 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
         name: 'DeepSeek V4 Pro',
         type: 'chat',
         isEnabled: true,
-        contextWindow: 1000000,
+        contextWindow: 1048576,
         supportsTools: true,
-        supportsVision: true,
+        supportsVision: false,
         supportsDeepThought: true,
         supportsWebSearch: false,
         supportsImageGeneration: false,
         supportsVideoRecognition: false
       },
       {
-        id: 'deepseek-v4-flash',
-        name: 'DeepSeek V4 Flash',
+        id: 'deepseek-flash',
+        name: 'DeepSeek V4.1 Flash',
         type: 'chat',
         isEnabled: true,
-        contextWindow: 1000000,
+        contextWindow: 1048576,
         supportsTools: true,
         supportsVision: true,
         supportsDeepThought: true,
-        supportsWebSearch: false,
+        supportsWebSearch: true,
         supportsImageGeneration: false,
-        supportsVideoRecognition: false
+        supportsVideoRecognition: true
       }
     ]
   },
@@ -188,11 +266,11 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
     readonly: true,
     models: [
       {
-        id: 'gemini-3.5-pro',
-        name: 'Gemini 3.5 Pro',
+        id: 'gemini-4-argon',
+        name: 'Gemini 4 Argon',
         type: 'chat',
         isEnabled: true,
-        contextWindow: 2000000,
+        contextWindow: 1048576,
         supportsTools: true,
         supportsVision: true,
         supportsDeepThought: true,
@@ -201,11 +279,11 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
         supportsVideoRecognition: true
       },
       {
-        id: 'gemini-3.5-flash',
-        name: 'Gemini 3.5 Flash',
+        id: 'gemini-3.8-flash',
+        name: 'Gemini 3.8 Flash',
         type: 'chat',
         isEnabled: true,
-        contextWindow: 1000000,
+        contextWindow: 1048576,
         supportsTools: true,
         supportsVision: true,
         supportsDeepThought: true,
@@ -214,14 +292,53 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
         supportsVideoRecognition: true
       },
       {
-        id: 'imagen-4.0-generate-preview-06-06',
-        name: 'Imagen 4',
+        id: 'gemini-3.6-flash',
+        name: 'Gemini 3.6 Flash',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 1048576,
+        supportsTools: true,
+        supportsVision: true,
+        supportsDeepThought: true,
+        supportsWebSearch: true,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: true
+      },
+      {
+        id: 'gemini-3.5-flash-lite',
+        name: 'Gemini 3.5 Flash-Lite',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 1048576,
+        supportsTools: true,
+        supportsVision: true,
+        supportsDeepThought: true,
+        supportsWebSearch: true,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: true
+      },
+      {
+        id: 'gemini-3-pro-image',
+        name: 'Nano Banana Pro',
         type: 'image',
         isEnabled: true,
         supportsTools: false,
-        supportsVision: false,
-        supportsDeepThought: false,
-        supportsWebSearch: false,
+        supportsVision: true,
+        supportsDeepThought: true,
+        supportsWebSearch: true,
+        supportsImageGeneration: true,
+        supportsVideoRecognition: false
+      },
+      {
+        id: 'gemini-3.1-flash-image',
+        name: 'Nano Banana 2',
+        type: 'image',
+        isEnabled: true,
+        contextWindow: 131072,
+        supportsTools: false,
+        supportsVision: true,
+        supportsDeepThought: true,
+        supportsWebSearch: true,
         supportsImageGeneration: true,
         supportsVideoRecognition: false
       }
@@ -230,46 +347,33 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
   {
     id: 'longcat',
     name: 'LongCat',
-    description: '美团自研 AI 大模型，LongCat-2.0 采用万亿参数 MoE 架构，原生支持 1M 上下文，擅长代码生成、智能体与长文本处理。',
+    description: '美团自研 AI 大模型，LongCat-2.5 原生多模态，支持 1M 上下文，擅长代码生成、智能体与长文本处理。',
     baseUrl: 'https://api.longcat.chat/openai/v1',
     type: 'openai',
     isEnabled: false,
     readonly: true,
     models: [
       {
-        id: 'LongCat-2.0',
-        name: 'LongCat-2.0',
+        id: 'LongCat-2.5',
+        name: 'LongCat 2.5',
         type: 'chat',
         isEnabled: true,
-        contextWindow: 1000000,
+        contextWindow: 1048576,
         supportsTools: true,
         supportsVision: true,
         supportsDeepThought: true,
         supportsWebSearch: false,
         supportsImageGeneration: false,
-        supportsVideoRecognition: false
+        supportsVideoRecognition: true
       },
       {
-        id: 'LongCat-Flash-Chat',
-        name: 'LongCat Flash Chat',
+        id: 'LongCat-2.0',
+        name: 'LongCat 2.0',
         type: 'chat',
         isEnabled: true,
-        contextWindow: 128000,
+        contextWindow: 1048576,
         supportsTools: true,
-        supportsVision: true,
-        supportsDeepThought: false,
-        supportsWebSearch: false,
-        supportsImageGeneration: false,
-        supportsVideoRecognition: false
-      },
-      {
-        id: 'LongCat-Flash-Thinking-2601',
-        name: 'LongCat Flash Thinking',
-        type: 'chat',
-        isEnabled: true,
-        contextWindow: 128000,
-        supportsTools: true,
-        supportsVision: true,
+        supportsVision: false,
         supportsDeepThought: true,
         supportsWebSearch: false,
         supportsImageGeneration: false,
@@ -298,6 +402,44 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
         supportsWebSearch: true,
         supportsImageGeneration: false,
         supportsVideoRecognition: true
+      },
+      {
+        id: 'MiniMax-M2.7',
+        name: 'MiniMax M2.7',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 204800,
+        supportsTools: true,
+        supportsVision: false,
+        supportsDeepThought: true,
+        supportsWebSearch: true,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: false
+      },
+      {
+        id: 'MiniMax-M2.7-highspeed',
+        name: 'MiniMax M2.7 Highspeed',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 204800,
+        supportsTools: true,
+        supportsVision: false,
+        supportsDeepThought: true,
+        supportsWebSearch: true,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: false
+      },
+      {
+        id: 'image-01',
+        name: 'MiniMax Image 01',
+        type: 'image',
+        isEnabled: true,
+        supportsTools: false,
+        supportsVision: false,
+        supportsDeepThought: false,
+        supportsWebSearch: false,
+        supportsImageGeneration: true,
+        supportsVideoRecognition: false
       }
     ]
   },
@@ -311,8 +453,8 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
     readonly: true,
     models: [
       {
-        id: 'kimi-k3',
-        name: 'Kimi K3',
+        id: 'kimi-k3.1-pro',
+        name: 'Kimi K3.1 Pro',
         type: 'chat',
         isEnabled: true,
         contextWindow: 1000000,
@@ -321,7 +463,33 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
         supportsDeepThought: true,
         supportsWebSearch: true,
         supportsImageGeneration: false,
-        supportsVideoRecognition: false
+        supportsVideoRecognition: true
+      },
+      {
+        id: 'kimi-k3.1-pro-highspeed',
+        name: 'Kimi K3.1 Pro Highspeed',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 1000000,
+        supportsTools: true,
+        supportsVision: true,
+        supportsDeepThought: true,
+        supportsWebSearch: true,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: true
+      },
+      {
+        id: 'kimi-k3',
+        name: 'Kimi K3',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 1000000,
+        supportsTools: true,
+        supportsVision: true,
+        supportsDeepThought: true,
+        supportsWebSearch: false,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: true
       }
     ]
   },
@@ -345,8 +513,8 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
     readonly: true,
     models: [
       {
-        id: 'gpt-5.6-sol',
-        name: 'GPT-5.6 Sol',
+        id: 'gpt-6.2-astra',
+        name: 'GPT-6.2 Astra',
         type: 'chat',
         isEnabled: true,
         contextWindow: 1050000,
@@ -355,11 +523,11 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
         supportsDeepThought: true,
         supportsWebSearch: true,
         supportsImageGeneration: false,
-        supportsVideoRecognition: true
+        supportsVideoRecognition: false
       },
       {
-        id: 'gpt-5.6-terra',
-        name: 'GPT-5.6 Terra',
+        id: 'gpt-6.2-sol',
+        name: 'GPT-6.2 Sol',
         type: 'chat',
         isEnabled: true,
         contextWindow: 1050000,
@@ -368,63 +536,37 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
         supportsDeepThought: true,
         supportsWebSearch: true,
         supportsImageGeneration: false,
-        supportsVideoRecognition: true
+        supportsVideoRecognition: false
       },
       {
-        id: 'gpt-5.6-luna',
-        name: 'GPT-5.6 Luna',
+        id: 'gpt-6.1-terra',
+        name: 'GPT-6.1 Terra',
         type: 'chat',
         isEnabled: true,
         contextWindow: 1050000,
         supportsTools: true,
         supportsVision: true,
-        supportsDeepThought: false,
+        supportsDeepThought: true,
         supportsWebSearch: true,
         supportsImageGeneration: false,
-        supportsVideoRecognition: true
+        supportsVideoRecognition: false
       },
       {
-        id: 'gpt-5.5-pro',
-        name: 'GPT-5.5 Pro',
+        id: 'gpt-6.1-sol',
+        name: 'GPT-6.1 Sol',
         type: 'chat',
         isEnabled: true,
-        contextWindow: 400000,
+        contextWindow: 1050000,
         supportsTools: true,
         supportsVision: true,
         supportsDeepThought: true,
         supportsWebSearch: true,
         supportsImageGeneration: false,
-        supportsVideoRecognition: true
+        supportsVideoRecognition: false
       },
       {
-        id: 'gpt-5.5',
-        name: 'GPT-5.5',
-        type: 'chat',
-        isEnabled: true,
-        contextWindow: 400000,
-        supportsTools: true,
-        supportsVision: true,
-        supportsDeepThought: true,
-        supportsWebSearch: true,
-        supportsImageGeneration: false,
-        supportsVideoRecognition: true
-      },
-      {
-        id: 'gpt-5.5-instant',
-        name: 'GPT-5.5 Instant',
-        type: 'chat',
-        isEnabled: true,
-        contextWindow: 400000,
-        supportsTools: true,
-        supportsVision: true,
-        supportsDeepThought: false,
-        supportsWebSearch: true,
-        supportsImageGeneration: false,
-        supportsVideoRecognition: true
-      },
-      {
-        id: 'gpt-image-1',
-        name: 'GPT Image 1',
+        id: 'gpt-image-2',
+        name: 'GPT Image 2',
         type: 'image',
         isEnabled: true,
         supportsTools: false,
@@ -446,29 +588,41 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
     readonly: true,
     models: [
       {
-        id: 'sensenova-u1-fast',
-        name: 'SenseNova U1 Fast',
+        id: 'sensenova-6.8-flash',
+        name: 'SenseNova 6.8 Flash',
         type: 'chat',
         isEnabled: true,
-        contextWindow: 256000,
+        contextWindow: 1000000,
         supportsTools: true,
         supportsVision: true,
         supportsDeepThought: true,
         supportsWebSearch: false,
-        supportsImageGeneration: true,
-        supportsVideoRecognition: false
+        supportsImageGeneration: false,
+        supportsVideoRecognition: true
       },
       {
-        id: 'sensenova-6.7-flash-lite',
-        name: 'SenseNova 6.7 Flash-Lite',
+        id: 'sensenova-6.8-flash-lite',
+        name: 'SenseNova 6.8 Flash Lite',
         type: 'chat',
         isEnabled: true,
-        contextWindow: 256000,
+        contextWindow: 262144,
         supportsTools: true,
         supportsVision: true,
-        supportsDeepThought: false,
+        supportsDeepThought: true,
         supportsWebSearch: false,
         supportsImageGeneration: false,
+        supportsVideoRecognition: true
+      },
+      {
+        id: 'sensenova-u1.5-lite',
+        name: 'SenseNova U1.5 Lite',
+        type: 'image',
+        isEnabled: true,
+        supportsTools: false,
+        supportsVision: false,
+        supportsDeepThought: false,
+        supportsWebSearch: false,
+        supportsImageGeneration: true,
         supportsVideoRecognition: false
       }
     ]
@@ -483,6 +637,32 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
     readonly: true,
     models: [
       {
+        id: 'hy4',
+        name: 'Hy4',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 1000000,
+        supportsTools: true,
+        supportsVision: true,
+        supportsDeepThought: true,
+        supportsWebSearch: true,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: true
+      },
+      {
+        id: 'hy4-flash',
+        name: 'Hy4 Flash',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 1000000,
+        supportsTools: true,
+        supportsVision: true,
+        supportsDeepThought: true,
+        supportsWebSearch: true,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: true
+      },
+      {
         id: 'hy3',
         name: 'Hy3',
         type: 'chat',
@@ -496,79 +676,15 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
         supportsVideoRecognition: false
       },
       {
-        id: 'hy3-preview',
-        name: 'Hy3 Preview',
-        type: 'chat',
+        id: 'hy-image-v3.5-preview',
+        name: 'Hunyuan Image 3.5',
+        type: 'image',
         isEnabled: true,
-        contextWindow: 256000,
-        supportsTools: true,
+        supportsTools: false,
         supportsVision: false,
-        supportsDeepThought: true,
-        supportsWebSearch: true,
-        supportsImageGeneration: false,
-        supportsVideoRecognition: false
-      }
-    ]
-  },
-  {
-    id: 'volcengine',
-    name: '火山引擎',
-    description: '提供豆包系列模型，适用于智能体工程、代码开发与内容创作场景。',
-    baseUrl: 'https://ark.cn-beijing.volces.com/api/v3',
-    type: 'volcengine',
-    isEnabled: false,
-    readonly: true,
-    models: [
-      {
-        id: 'doubao-seed-2.1-pro',
-        name: 'Doubao Seed 2.1 Pro',
-        type: 'chat',
-        isEnabled: true,
-        contextWindow: 256000,
-        supportsTools: true,
-        supportsVision: true,
-        supportsDeepThought: true,
-        supportsWebSearch: true,
-        supportsImageGeneration: false,
-        supportsVideoRecognition: true
-      },
-      {
-        id: 'doubao-seed-2.1-turbo',
-        name: 'Doubao Seed 2.1 Turbo',
-        type: 'chat',
-        isEnabled: true,
-        contextWindow: 256000,
-        supportsTools: true,
-        supportsVision: true,
-        supportsDeepThought: true,
-        supportsWebSearch: true,
-        supportsImageGeneration: false,
-        supportsVideoRecognition: false
-      },
-      {
-        id: 'doubao-seed-2.0-pro',
-        name: 'Doubao Seed 2.0 Pro',
-        type: 'chat',
-        isEnabled: true,
-        contextWindow: 256000,
-        supportsTools: true,
-        supportsVision: true,
-        supportsDeepThought: true,
-        supportsWebSearch: true,
-        supportsImageGeneration: false,
-        supportsVideoRecognition: true
-      },
-      {
-        id: 'doubao-seed-2.0-code',
-        name: 'Doubao Seed 2.0 Code',
-        type: 'chat',
-        isEnabled: true,
-        contextWindow: 256000,
-        supportsTools: true,
-        supportsVision: true,
-        supportsDeepThought: true,
-        supportsWebSearch: true,
-        supportsImageGeneration: false,
+        supportsDeepThought: false,
+        supportsWebSearch: false,
+        supportsImageGeneration: true,
         supportsVideoRecognition: false
       }
     ]
@@ -583,30 +699,56 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
     readonly: true,
     models: [
       {
-        id: 'mimo-v2.5-pro',
-        name: 'MiMo V2.5 Pro',
+        id: 'mimo-v2.6-pro',
+        name: 'MiMo V2.6 Pro',
         type: 'chat',
         isEnabled: true,
-        contextWindow: 1000000,
-        supportsTools: true,
-        supportsVision: false,
-        supportsDeepThought: true,
-        supportsWebSearch: true,
-        supportsImageGeneration: false,
-        supportsVideoRecognition: false
-      },
-      {
-        id: 'mimo-v2.5',
-        name: 'MiMo V2.5',
-        type: 'chat',
-        isEnabled: true,
-        contextWindow: 1000000,
+        contextWindow: 1048576,
         supportsTools: true,
         supportsVision: true,
         supportsDeepThought: true,
         supportsWebSearch: true,
         supportsImageGeneration: false,
         supportsVideoRecognition: true
+      },
+      {
+        id: 'mimo-v2.6-pro-ultraspeed',
+        name: 'MiMo V2.6 Pro Ultraspeed',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 1048576,
+        supportsTools: true,
+        supportsVision: true,
+        supportsDeepThought: true,
+        supportsWebSearch: true,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: true
+      },
+      {
+        id: 'mimo-v2.6-flash',
+        name: 'MiMo V2.6 Flash',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 1048576,
+        supportsTools: true,
+        supportsVision: true,
+        supportsDeepThought: true,
+        supportsWebSearch: true,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: true
+      },
+      {
+        id: 'mimo-v2.5-pro',
+        name: 'MiMo V2.5 Pro',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 1048576,
+        supportsTools: true,
+        supportsVision: false,
+        supportsDeepThought: true,
+        supportsWebSearch: true,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: false
       }
     ]
   },
@@ -620,8 +762,8 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
     readonly: true,
     models: [
       {
-        id: 'glm-5.2',
-        name: 'GLM-5.2',
+        id: 'glm-5.4',
+        name: 'GLM-5.4',
         type: 'chat',
         isEnabled: true,
         contextWindow: 1000000,
@@ -633,21 +775,34 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
         supportsVideoRecognition: true
       },
       {
-        id: 'glm-4.6v',
-        name: 'GLM-4.6V',
-        type: 'image',
+        id: 'glm-5.3',
+        name: 'GLM-5.3',
+        type: 'chat',
         isEnabled: true,
-        contextWindow: 128000,
+        contextWindow: 1000000,
+        supportsTools: true,
+        supportsVision: false,
+        supportsDeepThought: true,
+        supportsWebSearch: true,
+        supportsImageGeneration: false,
+        supportsVideoRecognition: false
+      },
+      {
+        id: 'glm-5.3-flash',
+        name: 'GLM-5.3 Flash',
+        type: 'chat',
+        isEnabled: true,
+        contextWindow: 1000000,
         supportsTools: true,
         supportsVision: true,
         supportsDeepThought: true,
-        supportsWebSearch: false,
+        supportsWebSearch: true,
         supportsImageGeneration: false,
         supportsVideoRecognition: true
       },
       {
-        id: 'cogview-4',
-        name: 'CogView 4',
+        id: 'glm-image',
+        name: 'GLM Image',
         type: 'image',
         isEnabled: true,
         supportsTools: false,
@@ -655,6 +810,18 @@ export const DEFAULT_PROVIDERS: AIProvider[] = [
         supportsDeepThought: false,
         supportsWebSearch: false,
         supportsImageGeneration: true,
+        supportsVideoRecognition: false
+      },
+      {
+        id: 'cogvideox-3',
+        name: 'CogVideoX-3',
+        type: 'video',
+        isEnabled: true,
+        supportsTools: false,
+        supportsVision: false,
+        supportsDeepThought: false,
+        supportsWebSearch: false,
+        supportsImageGeneration: false,
         supportsVideoRecognition: false
       }
     ]

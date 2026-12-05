@@ -440,6 +440,13 @@ const electronAPI: ElectronAPI = {
    */
   aiStreamAbort: (requestId) => ipcRenderer.invoke('ai:stream:abort', requestId),
 
+  /**
+   * 拉取服务商远端模型清单
+   * @param createOptions AI 创建参数（含 apiKey 与 baseUrl）
+   * @returns 归一化后的模型列表或标准化错误
+   */
+  aiListModels: (createOptions) => ipcRenderer.invoke('ai:models', createOptions),
+
   // ==================== Chat runtime 操作 ====================
 
   /**

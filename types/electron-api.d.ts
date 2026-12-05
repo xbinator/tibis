@@ -4,6 +4,7 @@ import type {
   AIUsage,
   AIServiceError,
   AIInvokeResult,
+  AIProviderModel,
   AIStreamFinishChunk,
   AIStreamToolCallChunk,
   AIStreamToolInputDeltaChunk,
@@ -619,6 +620,7 @@ export interface ElectronAPI {
   aiInvoke: (createOptions: AICreateOptions, request: AIRequestOptions) => Promise<AsyncResult<AIInvokeResult, AIServiceError>>;
   aiStream: (createOptions: AICreateOptions, request: AIRequestOptions) => Promise<void>;
   aiStreamAbort: (requestId: string) => Promise<void>;
+  aiListModels: (createOptions: AICreateOptions) => AsyncResult<AIProviderModel[], AIServiceError>;
 
   // Chat runtime 操作
   chatRuntimeListActive: () => Promise<ChatRuntimeHandlerResult<ChatRuntimeRecoverySnapshot[]>>;
