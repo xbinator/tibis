@@ -1,9 +1,11 @@
 /**
  * @file ipc.mts
- * @description 图片压缩 IPC handler，使用 sharp 在主进程执行图片压缩
+ * @description 注册 Markdown 本地图片读取、剪贴板复制和图片压缩的 IPC 处理函数。
  */
 import { clipboard, ipcMain, nativeImage } from 'electron';
 import sharp from 'sharp';
+import { asyncTo } from '../../../../src/utils/asyncTo.js';
+import { readMarkdownImage } from './markdown.mjs';
 
 /** 压缩参数 */
 interface ImageCompressRequest {
@@ -61,11 +63,22 @@ function mimeTypeToFormat(mimeType: string): keyof sharp.FormatEnum | undefined 
 }
 
 /**
- * 注册图片压缩相关的 IPC handlers。
+ * 注册图片相关的 IPC handlers。
  */
 export function registerImageHandlers(): void {
+  ipcMain.handle('image:readMarkdownImage', (_event: Electron.IpcMainInvokeEvent, documentPath: string, src: string): Promise<string | null> =>
+    readMarkdownImage(documentPath, src)
+  );
+
   ipcMain.handle('image:copyToClipboard', async (_event, content: ArrayBuffer | Uint8Array): Promise<void> => {
-    const image = nativeImage.createFromBuffer(normalizeImageContent(content));
+    const bytes = normalizeImageContent(content);
+    let image = nativeImage.createFromBuffer(bytes);
+
+    // 系统剪贴板需要位图。仅在原生解码失败时转换 SVG、WebP 等格式，动图取首帧。
+    if (image.isEmpty() && bytes.length) {
+      const [error, png] = await asyncTo(sharp(bytes).png().toBuffer());
+      if (!error) image = nativeImage.createFromBuffer(png);
+    }
 
     if (image.isEmpty()) {
       throw new Error('图片内容无效，无法复制到剪贴板');

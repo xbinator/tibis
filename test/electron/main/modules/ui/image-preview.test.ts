@@ -67,6 +67,16 @@ describe('createImagePreviewService', () => {
     expect(result).toEqual({ opened: true, mode: 'native' });
   });
 
+  it('在 macOS 预览 SVG 数据时保留矢量格式，避免误存为 PNG', async (): Promise<void> => {
+    const deps = createDependencies('darwin');
+    const src = 'data:image/svg+xml;base64,PHN2Zy8+';
+    const result = await createImagePreviewService(deps).previewImage({ src });
+
+    expect(result).toEqual({ opened: true, mode: 'window' });
+    expect(deps.writeFile).not.toHaveBeenCalled();
+    expect(deps.loadURL).toHaveBeenCalledWith(expect.stringContaining(encodeURIComponent(src)));
+  });
+
   it('downloads macOS remote image URLs to temp files and opens them through native preview', async (): Promise<void> => {
     const deps = createDependencies('darwin');
     const service = createImagePreviewService(deps);

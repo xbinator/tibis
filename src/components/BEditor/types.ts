@@ -8,6 +8,10 @@ import type {
   EditorSearchState as BaseEditorSearchState,
   EditorSelection as BaseEditorSelection
 } from './adapters/types';
+import type { InjectionKey, Ref } from 'vue';
+
+/** 由每个富文本面板提供，供图片节点跟随当前文档路径变化。 */
+export const MARKDOWN_PATH_KEY: InjectionKey<Readonly<Ref<string | null>>> = Symbol('markdownPath');
 
 /**
  * 统一编辑器搜索状态。

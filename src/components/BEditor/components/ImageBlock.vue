@@ -4,9 +4,27 @@
 -->
 <template>
   <NodeViewWrapper :class="[name, { 'is-selected': selected, 'is-error': imageLoadError }]" contenteditable="false">
-    <img :src="src" :alt="alt" :title="title || undefined" :class="bem('img')" @click="handleImageClick" @mousedown.prevent @error="handleImageError" />
+    <img
+      v-if="src"
+      :key="src"
+      :src="src"
+      :alt="alt"
+      :title="title || undefined"
+      :class="bem('img')"
+      @click="handleImageClick"
+      @mousedown.prevent
+      @error="handleImageError"
+    />
 
-    <button v-if="!imageLoadError" type="button" :class="bem('copy')" title="复制图片" aria-label="复制图片" @click="handleImageCopyClick" @mousedown.prevent>
+    <button
+      v-if="src && !imageLoadError"
+      type="button"
+      :class="bem('copy')"
+      title="复制图片"
+      aria-label="复制图片"
+      @click="handleImageCopyClick"
+      @mousedown.prevent
+    >
       <BIcon icon="lucide:copy" :size="14" />
     </button>
 
@@ -18,11 +36,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, inject, onWatcherCleanup, ref, watchEffect } from 'vue';
 import { NodeViewWrapper, nodeViewProps } from '@tiptap/vue-3';
+import { isRelativeImage } from '@@/shared/utils/markdownImage';
 import { useClipboard } from '@/hooks/useClipboard';
 import { useImagePreview } from '@/hooks/useImagePreview';
+import { asyncTo } from '@/utils/asyncTo';
 import { createNamespace } from '@/utils/namespace';
+import { MARKDOWN_PATH_KEY } from '../types';
 
 const [name, bem] = createNamespace('markdown-image');
 
@@ -34,8 +55,9 @@ const { previewImage } = useImagePreview();
 /** 图片是否加载失败 */
 const imageLoadError = ref(false);
 
-/** 图片 src 属性 */
-const src = computed<string>(() => (typeof props.node.attrs.src === 'string' ? props.node.attrs.src : ''));
+/** 仅供展示、预览和复制使用，不回写到 Markdown 节点。 */
+const src = ref('');
+const documentPath = inject(MARKDOWN_PATH_KEY, null);
 
 /** 图片 alt 属性 */
 const alt = computed<string>(() => (typeof props.node.attrs.alt === 'string' ? props.node.attrs.alt : ''));
@@ -43,10 +65,42 @@ const alt = computed<string>(() => (typeof props.node.attrs.alt === 'string' ? p
 /** 图片 title 属性 */
 const title = computed<string>(() => (typeof props.node.attrs.title === 'string' ? props.node.attrs.title : ''));
 
-/** 图片 src 变化时重置错误状态 */
-watch(src, () => {
+/**
+ * 本地相对路径交给主进程读取，其他来源沿用浏览器原生加载方式。
+ */
+async function loadImage(): Promise<void> {
+  const source = typeof props.node.attrs.src === 'string' ? props.node.attrs.src.trim() : '';
+  const readImage = window.electronAPI?.readMarkdownImage;
   imageLoadError.value = false;
-});
+  if (!readImage || !isRelativeImage(source)) {
+    src.value = source;
+    imageLoadError.value = !source;
+    return;
+  }
+
+  // 新建文档首次保存或另存为时，路径变化会重新触发加载。
+  src.value = '';
+  const path = documentPath?.value;
+  if (!path) {
+    imageLoadError.value = true;
+    return;
+  }
+
+  // 另存或切换图片后忽略上一轮的读取结果。
+  let cancelled = false;
+  onWatcherCleanup((): void => {
+    cancelled = true;
+  });
+  const [error, dataUrl] = await asyncTo(readImage(path, source));
+  if (cancelled) return;
+  if (error || !dataUrl) {
+    imageLoadError.value = true;
+    return;
+  }
+  src.value = dataUrl;
+}
+
+watchEffect(loadImage);
 
 /**
  * 图片加载失败时标记错误状态，禁用预览与复制。

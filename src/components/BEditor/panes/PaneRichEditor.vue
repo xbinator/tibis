@@ -42,7 +42,7 @@ import type { EditorController, EditorSearchState, EditorSelection as EditorSele
 import type { SearchScrollContext } from '../extensions/editorSearch';
 import type { EditorState } from '../types';
 import type { Editor as TiptapEditor } from '@tiptap/vue-3';
-import { computed, onBeforeUnmount, ref, shallowRef, toRef, watch } from 'vue';
+import { computed, onBeforeUnmount, provide, ref, shallowRef, toRef, watch } from 'vue';
 import { NodeSelection } from '@tiptap/pm/state';
 import { EditorContent } from '@tiptap/vue-3';
 import { useEventListener } from '@vueuse/core';
@@ -58,6 +58,7 @@ import { createRichInlineCompletionAdapter } from '../extensions/richInlineCompl
 import { createDefaultFrontMatterData, useFrontMatter } from '../hooks/useFrontMatter';
 import { useInlineCompletion } from '../hooks/useInlineCompletion';
 import { useRichEditor } from '../hooks/useRichEditor';
+import { MARKDOWN_PATH_KEY } from '../types';
 import { getPersistedMarkdown } from '../utils/editorMarkdown';
 
 const [name] = createNamespace('', 'b-markdown-rich');
@@ -112,6 +113,12 @@ const navigate = useNavigate();
 const overlayRootRef = ref<HTMLElement | null>(null);
 
 const editorInstanceId = computed<string>(() => props.editorState?.id || '');
+
+// Tiptap 会将 EditorContent 的注入上下文传给 NodeView，避免多个标签页共用活动文件路径。
+provide(
+  MARKDOWN_PATH_KEY,
+  computed((): string | null => props.editorState.path)
+);
 
 const { bodyContent, hasFrontMatter } = useFrontMatter(editorContent);
 

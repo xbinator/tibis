@@ -133,6 +133,8 @@ const electronAPI: ElectronAPI = {
    * @param content - PNG 图片二进制内容
    */
   copyImageToClipboard: (content) => ipcRenderer.invoke('image:copyToClipboard', content),
+  /** 仅转发文档路径与原始引用，由主进程验证并读取图片。 */
+  readMarkdownImage: (documentPath: string, src: string): Promise<string | null> => ipcRenderer.invoke('image:readMarkdownImage', documentPath, src),
 
   /**
    * 导出 PDF。

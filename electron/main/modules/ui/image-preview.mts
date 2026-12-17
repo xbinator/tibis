@@ -552,6 +552,9 @@ export function createImagePreviewService(deps: ImagePreviewServiceDependencies)
    * @returns 本地图片路径；不支持时返回 null
    */
   async function resolveMacPreviewPath(request: ElectronImagePreviewRequest): Promise<string | null> {
+    // SVG 数据由独立窗口的 img 渲染，避免写入扩展名错误的 PNG 临时文件。
+    if (/^data:image\/svg\+xml[;,]/i.test(request.src)) return null;
+
     const parsedImage = parseDataUrlImage(request.src);
     if (parsedImage) {
       return writeDataUrlToTempFile(deps, request, parsedImage);

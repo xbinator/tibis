@@ -1,3 +1,7 @@
+/**
+ * @file useExtensions.ts
+ * @description 维护富文本编辑器和大文档解析器使用的 Tiptap 扩展。
+ */
 import type { Node as ProseMirrorNode } from '@tiptap/pm/model';
 import type { NodeViewProps } from '@tiptap/vue-3';
 import type { Component, Ref } from 'vue';
@@ -11,6 +15,7 @@ import {
   type MarkdownParseHelpers,
   type MarkdownParseResult,
   type MarkdownToken,
+  type NodeViewRenderer,
   type Editor
 } from '@tiptap/core';
 import _Code from '@tiptap/extension-code';
@@ -793,6 +798,27 @@ function parseInlineTokensWithHtmlMarks(tokens: MarkdownToken[], helpers: Markdo
   return content;
 }
 
+/** 常规编辑和大文档解析使用相同的图片语法，节点只保存 Markdown 原始地址。 */
+const MarkdownImage = Image.extend({
+  /** 使用独立的 Vue 节点处理本地图片的异步展示。 */
+  addNodeView: (): NodeViewRenderer => VueNodeViewRenderer(ImageBlockView as unknown as Component<NodeViewProps>),
+  /**
+   * 解析器会去掉目标地址的尖括号，写回带空格的路径时需要补回，否则下次打开会变成普通文本。
+   * @param node - 图片节点
+   * @returns 带原始图片地址的 Markdown
+   */
+  renderMarkdown(node: JSONContent): string {
+    const { src, alt, title } = node.attrs ?? {};
+    const url = typeof src === 'string' ? src : '';
+    const destination = /\s/.test(url) ? `<${url}>` : url;
+    return `![${alt ?? ''}](${destination}${title ? ` "${title}"` : ''})`;
+  }
+}).configure({
+  inline: false,
+  allowBase64: true,
+  HTMLAttributes: { class: 'editor-image' }
+});
+
 const MarkdownStrike = Strike.extend({
   parseMarkdown: (token: MarkdownToken, helpers: MarkdownParseHelpers): MarkdownParseResult => {
     const raw = typeof token.raw === 'string' ? token.raw : '';
@@ -1430,15 +1456,7 @@ export function useExtensions(editorInstanceId: Ref<string>, options: UseExtensi
     Search.configure({
       onMatchFocus: options.onSearchMatchFocus ?? null
     }),
-    Image.extend({
-      addNodeView: () => VueNodeViewRenderer(ImageBlockView as unknown as Component<NodeViewProps>)
-    }).configure({
-      inline: false,
-      allowBase64: true,
-      HTMLAttributes: {
-        class: 'editor-image'
-      }
-    }),
+    MarkdownImage,
     TaskList,
     TaskItem.configure({
       nested: true
@@ -1846,15 +1864,7 @@ export function createRichMarkdownSchemaExtensions(
     TableRow,
     TableHeader,
     TableCell,
-    Image.extend({
-      addNodeView: () => VueNodeViewRenderer(ImageBlockView as unknown as Component<NodeViewProps>)
-    }).configure({
-      inline: false,
-      allowBase64: true,
-      HTMLAttributes: {
-        class: 'editor-image'
-      }
-    }),
+    MarkdownImage,
     TaskList,
     TaskItem.configure({
       nested: true
