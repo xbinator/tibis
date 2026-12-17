@@ -10,7 +10,7 @@
 
       <ApiConfig v-model:value="provider" :models="models" />
 
-      <ModelList :provider-id="provider.id" :models="models" @refresh="handleRefreshModels" />
+      <ModelList :provider-id="provider.id" :provider="provider" :models="models" @refresh="handleRefreshModels" />
     </div>
 
     <ProviderModal v-model:open="modalVisible" :provider="provider" @success="handleModalSuccess" />
